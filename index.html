@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MamaCare - Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">👩‍👦</span>
+        <h1>MamaCare</h1>
+      </div>
+      <p class="tagline">For work-from-home nursing mothers</p>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-number" id="totalTasks">0</span>
+        <span class="stat-label">Total Tasks</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="completedTasks">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="pendingTasks">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+    </div>
+
+    <div class="add-task">
+      <input type="text" id="taskInput" placeholder="Add a new task... (e.g., Finish report, Feed baby at 3pm)">
+      <button id="addTaskBtn">+ Add Task</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <div class="task-list" id="taskList">
+    </div>
+
+    <div class="bottom-panels">
+      <div class="panel ai-assistant" id="aiPanel">
+        <div class="panel-header">
+          <span class="panel-icon">✨</span>
+          <h2>AI Assistant</h2>
+          <button class="toggle-btn" id="aiToggle" aria-label="Toggle AI assistant">&#x25B2;</button>
+        </div>
+        <div class="panel-body" id="aiBody">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message ai">
+              <span class="msg-icon">✨</span>
+              <div class="msg-content">
+                <p>Hi Mama! I'm here to help you manage work tasks and baby care. Here are some suggestions:</p>
+                <ul>
+                  <li>Type a task and I'll help categorize it</li>
+                  <li>Ask me for tips on balancing work & baby</li>
+                  <li>Say "suggest" for task ideas</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Ask me anything...">
+            <button id="chatSendBtn">Send</button>
+          </div>
+          <div class="suggestion-chips" id="suggestionChips">
+            <button class="chip" data-query="Suggest work tasks">Work tasks</button>
+            <button class="chip" data-query="Suggest baby care tasks">Baby care</button>
+            <button class="chip" data-query="How to balance work and baby">Work-life balance</button>
+            <button class="chip" data-query="Self care tips">Self-care</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel alarm-panel" id="alarmPanel">
+        <div class="panel-header">
+          <span class="panel-icon">&#x23F0;</span>
+          <h2>Alarm & Reminder</h2>
+          <button class="toggle-btn" id="alarmToggle" aria-label="Toggle alarm panel">&#x25B2;</button>
+        </div>
+        <div class="panel-body" id="alarmBody">
+          <div class="alarm-form">
+            <div class="form-row">
+              <label for="alarmTitle">Reminder title</label>
+              <input type="text" id="alarmTitle" placeholder="e.g., Feed baby, Meeting">
+            </div>
+            <div class="form-row">
+              <label for="alarmDateTime">Date & Time</label>
+              <input type="datetime-local" id="alarmDateTime">
+            </div>
+            <div class="form-row">
+              <label for="alarmRepeat">Repeat</label>
+              <select id="alarmRepeat">
+                <option value="none">No repeat</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </div>
+            <button id="setAlarmBtn">Set Reminder</button>
+          </div>
+          <div class="alarm-list" id="alarmList">
+            <h3>Upcoming Reminders</h3>
+            <div id="alarmItems"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
